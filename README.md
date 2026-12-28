@@ -2,7 +2,61 @@
 
 Offline Android reminder app for API 26–36. This is a development build. Validate on the intended devices before relying on alerts. The app offers no medical advice. A confirmation is a user report and cannot verify consumption.
 
-## Open and build
+## Demo video
+
+[Watch or download the 56-second illustrated demo](docs/demo.mp4?raw=true) · [Download the practice PDF](app/src/androidTest/assets/practice.pdf?raw=true)
+
+The silent walkthrough uses simplified screen illustrations and fictional practice data. It shows how to import a PDF, verify a schedule, highlight instructions, set up a family voice and review a reminder. It is not a recording of a live device. If GitHub does not play it inline, download the MP4 and open it locally.
+
+| Start | Step |
+| --- | --- |
+| 0:00 | Create a profile |
+| 0:07 | Import the practice PDF |
+| 0:14 | Verify the extracted fields |
+| 0:21 | Review and confirm the times |
+| 0:28 | Highlight the instructions |
+| 0:35 | Set a default family recording |
+| 0:42 | Test the alarm sound |
+| 0:49 | Review history |
+
+## Run the app step by step
+
+1. Install Android Studio and Git. Clone the repository with the commands below, or select **Code → Download ZIP** on GitHub and extract the archive.
+
+   ```sh
+   git clone https://github.com/ksbhanuprakash75-cloud/oushadha-mitra.git
+   cd oushadha-mitra
+   ```
+
+2. In Android Studio select **File → Open** and choose the folder containing `settings.gradle.kts`.
+3. In **Tools → SDK Manager**, install Android SDK Platform 36, Platform-Tools and Build Tools 35.0.0. Set the Gradle JDK to 17 in **Settings → Build, Execution, Deployment → Build Tools → Gradle**.
+4. Select **File → Sync Project with Gradle Files**. The first build needs internet access to download dependencies.
+5. Connect a phone running Android 8.0 or later with USB debugging enabled, or start a virtual device from **Tools → Device Manager**.
+6. Select the **app** configuration and your device, then click **Run ▶**. The language selection screen should appear on a fresh installation.
+7. Follow **Try the non-clinical example** below. Use a real phone to check alarms, battery restrictions and microphone behavior.
+
+### Terminal alternative
+
+Run these commands from the project root with one connected device.
+
+**Windows PowerShell**
+
+```powershell
+.\gradlew.bat :app:installDebug
+adb shell am start -n com.oushadhamitra.app/.MainActivity
+```
+
+**macOS or Linux**
+
+```sh
+chmod +x gradlew
+./gradlew :app:installDebug
+adb shell am start -n com.oushadhamitra.app/.MainActivity
+```
+
+If `adb` is unavailable, add the SDK’s `platform-tools` folder to your PATH. Run `adb devices` to verify the phone is connected and authorized. If an alert is silent, check **Settings → Alarm diagnostics**, notification access, system alarm volume and Do Not Disturb.
+
+## Build and test
 
 Open this directory in Android Studio Narwhal or a compatible newer version. Use JDK 17, Android platform 36, platform tools and Build Tools 35.0.0. Set ANDROID_HOME or use the SDK location Android Studio creates in local.properties. The Gradle 8.13 wrapper downloads the build tool and Maven dependencies on the development computer. The installed application has no Internet permission.
 
